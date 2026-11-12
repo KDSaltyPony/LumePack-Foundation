@@ -61,6 +61,20 @@ Route::prefix('auth')->namespace('Auth')->middleware(
         Route::withoutMiddleware('lpfauth:sanctum')->put('mfa', 'mfa');
     });
 
+    // routes relative to mfa recover for users logging in
+    Route::prefix('login')->controller('MfaMethodController')->middleware(
+        'dataValidation:auth.mfa_recover,lume_pack.foundation'
+    )->group(function () {
+        Route::withoutMiddleware('lpfauth:sanctum')->get('mfa/recover', 'recover');
+    });
+
+    // routes relative to mfa recover for users logging in
+    Route::prefix('login')->controller('AuthController')->middleware(
+        'dataValidation:auth.mfa_recover,lume_pack.foundation'
+    )->group(function () {
+        Route::withoutMiddleware('lpfauth:sanctum')->put('mfa/recover', 'recover');
+    });
+
     // routes relative to mfa mangment for logged users
     Route::prefix('mfa')->controller('MfaMethodController')->middleware(
         'dataValidation:auth.mfa,lume_pack.foundation'

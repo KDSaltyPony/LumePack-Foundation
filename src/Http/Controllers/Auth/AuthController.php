@@ -124,6 +124,46 @@ class AuthController extends BaseController
     }
 
     /**
+     * Method called by the /api/auth/login/mfa/recover URL in PUT.
+     *
+     * @param Request $request The request
+     *
+     * @return JsonResponse
+     */
+    public function recover(Request $request): JsonResponse
+    {
+        $token = $request->input('mfa_pending_token');
+        $user = HasMfa::pendingTokenRetriveUser($token);
+
+        $this->setResponse(trans('foundation::mfa.user_not_found'), 401);
+
+        if (!is_null($user)) {
+            $this->setResponse(trans('foundation::mfa.method_unknown'), 422);
+
+            if (in_array(config('mfa.methods'), true)) {
+                $this->setResponse(
+                    trans('foundation::mfa.code_invalid'), 422
+                );
+
+                if ($user->verify(
+                    'email', $request->get('code')
+                )) {
+                    $user->pendingTokenDelete($token);
+
+                    $this->pruneTokens($request, $user);
+                    $this->setResponse(
+                        $this->setTokenBody($request, $user)
+                    );
+                } else {
+                    $user->pendingTokenFail($token);
+                }
+            }
+        }
+
+        return $this->response->format();
+    }
+
+    /**
      * Method called by the /api/auth/refresh URL in GET.
      *
      * @param Request $request The request

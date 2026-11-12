@@ -69,7 +69,6 @@ class MfaMethodController extends BaseController
                 ]));
             }
         }
-        // $this->setResponse();
 
         $this->setResponse($items);
 
@@ -115,6 +114,30 @@ class MfaMethodController extends BaseController
                 ) {
                     $this->setTotp($method);
                 }
+            }
+        }
+
+        return $this->response->format();
+    }
+
+    /**
+     * Method called by the api/auth/login/mfa/recover URL in GET.
+     *
+     * @param Request $request The request
+     *
+     * @return JsonResponse
+     */
+    public function recover(Request $request): JsonResponse
+    {
+        $this->setUser($request);
+        $this->setResponse(trans('foundation::mfa.user_not_found'), 401);
+
+        if (!is_null($this->user)) {
+            $this->setResponse(trans('foundation::mfa.email_not_found'), 422);
+
+            if (!is_null($this->user->email)) {
+                $this->user->emailCode();
+                $this->setResponse(trans('foundation::mfa.email_sent'));
             }
         }
 
