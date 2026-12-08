@@ -140,7 +140,7 @@ class AuthController extends BaseController
         if (!is_null($user)) {
             $this->setResponse(trans('foundation::mfa.method_unknown'), 422);
 
-            if (in_array(config('mfa.methods'), true)) {
+            if (!is_null($user->email) && $user->isMfaSet()) {
                 $this->setResponse(
                     trans('foundation::mfa.code_invalid'), 422
                 );
