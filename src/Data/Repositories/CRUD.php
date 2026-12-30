@@ -321,13 +321,13 @@ abstract class CRUD
     /**
      * Delete database items.
      *
-     * @param array $items   A matrix of the fields to register
-     * @param bool  $limited Limit to the authenticateded user (user_id field)
+     * @param array|null $items   A matrix of the fields to register
+     * @param bool       $limited Limit to the authenticateded user (user_id field)
      *
      * @return bool
      */
     public function massDelete(
-        array $items = null, bool $limited = true
+        ?array $items = null, bool $limited = true
     ): Collection
     {
         if (is_null($items) || empty($items)) {
@@ -523,12 +523,12 @@ abstract class CRUD
     /**
      * Format Query condition.
      *
-     * @param Builder &$query   The query to edit (by reference)
-     * @param string  $bitwise  The bitwise operator
-     * @param string  $target   The targeted field
-     * @param string  $operator The condition operator
-     * @param string  $value    The value to compare
-     * @param CRUD    $repo     The repo (default this)
+     * @param Builder   &$query   The query to edit (by reference)
+     * @param string    $bitwise  The bitwise operator
+     * @param string    $target   The targeted field
+     * @param string    $operator The condition operator
+     * @param string    $value    The value to compare
+     * @param CRUD|null $repo     The repo (default this)
      *
      * @return void
      */
@@ -538,7 +538,7 @@ abstract class CRUD
         string $target,
         string $operator,
         string $value,
-        CRUD  $repo = null
+        ?CRUD  $repo = null
     ): void
     {
         $repo = (is_null($repo))? $this: $repo;
@@ -593,10 +593,10 @@ abstract class CRUD
     /**
      * Format Query Order.
      *
-     * @param Builder &$query The query to edit (by reference)
-     * @param array   $target The targeted field
-     * @param string  $order  The order (asc|desc)
-     * @param CRUD    $repo   The repo (default this)
+     * @param Builder   &$query The query to edit (by reference)
+     * @param array     $target The targeted field
+     * @param string    $order  The order (asc|desc)
+     * @param CRUD|null $repo   The repo (default this)
      *
      * @return void
      */
@@ -604,7 +604,7 @@ abstract class CRUD
         Builder &$query,
         array $target,
         string $order,
-        CRUD  $repo = null
+        ?CRUD  $repo = null
     ): void
     {
         $repo = (is_null($repo))? $this: $repo;
@@ -759,14 +759,14 @@ abstract class CRUD
     /**
      * Check a filter validity. Return the corresponding column.
      *
-     * @param string $key      The filter key in filters array
-     * @param string $operator The operator
-     * @param array  $filters  The filters
+     * @param string     $key      The filter key in filters array
+     * @param string     $operator The operator
+     * @param array|null $filters  The filters
      *
      * @return mixed
      */
     private function _getFilterRaw(
-        string $key, string $operator, array $filters = null
+        string $key, string $operator, ?array $filters = null
     ) {
         $filters = is_null($filters)? $this->filters: $filters;
         $filter = null;
