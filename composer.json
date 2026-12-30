@@ -1,6 +1,6 @@
 {
     "name": "lume-pack/foundation",
-    "description": "Some fundamental lumen classes for a cool REST API",
+    "description": "Some fundamental laravel classes for a cool REST API",
     "authors": [
         {
             "name": "KDSaltyPony",
@@ -24,7 +24,7 @@
     "extra": {
         "laravel": {
             "providers": [
-                "LumePack\\Foundation\\Providers\\LumenServiceProvider"
+                "LumePack\\Foundation\\Providers\\LaravelServiceProvider"
             ]
         }
     }

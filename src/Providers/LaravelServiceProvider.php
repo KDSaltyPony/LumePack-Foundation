@@ -1,6 +1,6 @@
 <?php
 /**
- * LumenServiceProvider class file
+ * LaravelServiceProvider class file
  * 
  * PHP Version 7.2.19
  * 
@@ -12,6 +12,7 @@
  */
 namespace LumePack\Foundation\Providers;
 
+use Illuminate\Support\Facades\Route;
 use LumePack\Foundation\Http\Middleware\DataCheck;
 use LumePack\Foundation\Http\Middleware\DataValidate;
 use LumePack\Foundation\Http\Middleware\QueryStringToConfig;
@@ -19,7 +20,7 @@ use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Facades\DB;
 
 /**
- * LumenServiceProvider
+ * LaravelServiceProvider
  * 
  * @category Service
  * @package  LumePack\Foundation\Providers
@@ -27,7 +28,7 @@ use Illuminate\Support\Facades\DB;
  * @license  https://opensource.org/licenses/gpl-3.0.html GNU Public License
  * @link     none
  */
-class LumenServiceProvider extends ServiceProvider
+class LaravelServiceProvider extends ServiceProvider
 {
     /**
      * Boot the authentication services for the application.
@@ -37,10 +38,6 @@ class LumenServiceProvider extends ServiceProvider
     public function boot()
     {
         DB::enableQueryLog();
-
-        $this->app->configure('crud');
-        $this->app->configure('paginator');
-        $this->app->configure('query');
 
         $this->mergeConfigFrom(
             realpath(__DIR__.'/../../config/crud.php'), 'crud'
@@ -52,11 +49,8 @@ class LumenServiceProvider extends ServiceProvider
             realpath(__DIR__.'/../../config/query.php'), 'query'
         );
 
-        $this->app->middleware([ QueryStringToConfig::class ]);
-
-        $this->app->routeMiddleware([
-            'dataValidation' => DataValidate::class
-        ]);
+        Route::pushMiddlewareToGroup('api', QueryStringToConfig::class);
+        Route::aliasMiddleware('dataValidation', DataValidate::class);
     }
 
     /**

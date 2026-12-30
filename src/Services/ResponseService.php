@@ -213,7 +213,7 @@ class ResponseService
     }
 
     /**
-     * Serealize (auto in Lumen ^^, override?) and return a JSON response.
+     * Serealize and return a JSON response.
      *
      * @param array $headers Optional response headers.
      *
@@ -231,7 +231,7 @@ class ResponseService
     }
 
     /**
-     * Serealize (auto in Lumen ^^, override?) and return a JSON response.
+     * Serealize and return a file response.
      *
      * @param array $headers Optional response headers.
      *
