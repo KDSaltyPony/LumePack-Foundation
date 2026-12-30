@@ -212,6 +212,7 @@ abstract class CRUD
         if ($limited) {
             $this->setQueryLimiter();
         }
+        $this->setQueryRelations();
 
         return $this->model = (clone $this->query)->find($uid);
     }
@@ -231,6 +232,7 @@ abstract class CRUD
         if ($limited) {
             $this->setQueryLimiter($fields);
         }
+        $this->setQueryRelations();
 
         return $this->register($fields);
     }
@@ -269,6 +271,7 @@ abstract class CRUD
         if ($limited) {
             $this->setQueryLimiter($fields);
         }
+        $this->setQueryRelations();
 
         $this->model = (clone $this->query)->find($uid);
 
@@ -312,6 +315,7 @@ abstract class CRUD
         if ($limited) {
             $this->setQueryLimiter();
         }
+        $this->setQueryRelations();
 
         $this->model = (clone $this->query)->find($uid);
 
@@ -478,9 +482,29 @@ abstract class CRUD
         if (config('query.distinct')) {
             $this->query->distinct();
         }
+
+        if (config('query.relations')) {
+            $this->setQueryRelations();
+        }
         // $this->query->dd();
 
         return $this->query;
+    }
+
+    /**
+     * Format Query Relations.
+     *
+     * @param array $relations An array of relations
+     *
+     * @return void
+     */
+    public function setQueryRelations(array $relations = []): void
+    {
+        $relations = empty($relations)? config('query.relations', []): $relations;
+
+        foreach ($relations as $relation) {
+            $this->query->with($relation);
+        }
     }
 
     /**

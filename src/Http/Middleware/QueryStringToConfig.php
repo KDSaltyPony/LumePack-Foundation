@@ -63,6 +63,10 @@ class QueryStringToConfig
             );
         }
 
+        if (!is_null($request->query('with'))) {
+            $this->_formatRelations($request->query('with'));
+        }
+
         return $next($request);
     }
 
@@ -248,5 +252,35 @@ class QueryStringToConfig
         }
 
         return $filters;
+    }
+
+    /**
+     * Extract the relations raw string and add it to global config
+     *
+     * @param string $qstring The relations to load
+     *
+     * @return void
+     */
+    private function _formatRelations(string $qstring): void
+    {
+        config(
+            [ 'query.relations' => $this->_relationsParser($qstring) ]
+        );
+
+        if (count(config('query.relations')) > 0) {
+            config([ 'query.with' => $qstring ]);
+        }
+    }
+
+    /**
+     * Change a with string into array of relations
+     *
+     * @param string $qstring The with query to parse
+     *
+     * @return void
+     */
+    private function _relationsParser(string $qstring): array
+    {
+        return explode(':', $qstring);
     }
 }
